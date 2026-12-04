@@ -43,7 +43,7 @@ No Rust needed, nothing else installed. The short address runs the installer of 
 installer itself lives with each release, which is the address to use to pin a version or to read it
 first:
 
-    curl -LsSf https://github.com/dmitryduev/nebo/releases/download/v0.1.0/nebo-installer.sh | sh
+    curl -LsSf https://github.com/dmitryduev/nebo/releases/download/v0.1.1/nebo-installer.sh | sh
 
 Or with Homebrew:
 
@@ -99,7 +99,7 @@ these requests in the background and no others:
 - **JPL**: two lists of the week's passing rocks from ssd-api.jpl.nasa.gov, then the track of each from
   ssd.jpl.nasa.gov, a dozen or so, a second apart.
 
-Each is told who is asking, `nebo/0.1.0 (+https://github.com/dmitryduev/nebo)`, and nothing about you; each
+Each is told who is asking, `nebo/0.1.1 (+https://github.com/dmitryduev/nebo)`, and nothing about you; each
 sees your IP address, as any server does. `nebo --offline` makes none of these requests, and so does
 `NEBO_OFFLINE=true` in your environment, for good. `nebo --hide satellites,rocks` keeps the sky and drops
 the traffic. [Where you are](#where-you-are) and [What else is up there](#what-else-is-up-there) have the
@@ -204,7 +204,7 @@ counts what is up and says how old the elements are.
   Elements more than two weeks from the date on the screen are not drawn at all; by then they say where the
   orbit is, not where the satellite is.
 - **What is sent**: the name of a list to CelesTrak, a pair of dates to JPL, the name of a rock to Horizons,
-  and with each who is asking (`nebo/0.1.0 (+https://github.com/dmitryduev/nebo)`: the program, its
+  and with each who is asking (`nebo/0.1.1 (+https://github.com/dmitryduev/nebo)`: the program, its
   version and where to find me), which JPL asks of anything automated.
   Never where you are: everything that depends on your place is worked out on your machine, and a test
   reads every request to make sure. The servers do see the IP address a request comes from, as any server
