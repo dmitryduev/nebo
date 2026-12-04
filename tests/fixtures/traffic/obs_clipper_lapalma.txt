@@ -1,0 +1,183 @@
+API VERSION: 1.2
+API SOURCE: NASA/JPL Horizons API
+
+
+
+*******************************************************************************
+Ephemeris / API_USER Mon Nov 30 23:32:02 2026 Pasadena, USA      / Horizons    
+*******************************************************************************
+Target body name: Europa Clipper (spacecraft) (-159) {source: Europa_Clipper_merged}
+Center body name: Earth (399)                     {source: Europa_Clipper_merged}
+Center-site name: (user defined site below)
+*******************************************************************************
+Start time      : A.D. 2026-Dec-01 20:14:11.6160 UT      
+Stop  time      : A.D. 2026-Dec-05 20:14:11.6160 UT      
+Step-size       : DISCRETE TIME-LIST
+*******************************************************************************
+Target pole/equ : undefined
+Target radii    : undefined                                                    
+Center geodetic : 342.1184, 28.7606, 2.396        {E-lon(deg),Lat(deg),Alt(km)}
+Center cylindric: 342.1184,5597.75385,3051.82041  {E-lon(deg),Dxy(km),Dz(km)}
+Center pole/equ : ITRF93                          {East-longitude positive}
+Center radii    : 6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}       
+Target primary  : Earth
+Vis. interferer : MOON (R_eq= 1737.400) km        {source: Europa_Clipper_merge
+Rel. light bend : Sun                             {source: Europa_Clipper_merge
+Rel. lght bnd GM: 1.3271E+11 km^3/s^2                                          
+Atmos refraction: NO (AIRLESS)
+RA format       : DEG
+Time format     : JD  
+Calendar mode   : Mixed Julian/Gregorian
+EOP file        : eop.261130.p270226                                           
+EOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-NOV-30. PREDICTS-> 2027-FEB-25
+Units conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s 
+Table cut-offs 1: Elevation (-90.0deg=NO ),Airmass (>38.000=NO), Daylight (NO )
+Table cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )
+Table cut-offs 3: RA/DEC angular rate (     0.0=NO )                           
+Table format    : Comma Separated Values (spreadsheet)
+*************************************************************************************************************************************************************************************
+Date_________JDUT, , , R.A.___(ICRF), DEC____(ICRF),  R.A.__(a-app), DEC___(a-app), Azimuth_(a-app), Elevation_(a-app),  L_Ap_Sid_Time,             delta,     deldot,        TDB-UT,
+*************************************************************************************************************************************************************************************
+$$SOE
+2461376.343190000, , , 268.384311926, -29.522269731,  268.810583633, -29.528121824,   242.637008028,     -11.806838279,  23.7577934553,  0.01345978374197,-11.2318210,     69.183104,
+2461377.343190000, , , 268.593776223, -29.662294034,  269.020526952, -29.667595342,   242.815356583,     -12.473135454,  23.8235016975,  0.00676724437427,-11.2396567,     69.183129,
+2461378.093190000,*,m, 271.324926777, -31.064677951,  271.756747088, -31.062902861,   176.372193298,      30.074762823,  17.8727829424,  0.00170351345484,-11.6955509,     69.183148,
+2461378.301523000,A, , 277.881863849, -36.006068924,  278.331381224, -35.987618152,   227.158652705,       0.998773921,  22.8864641932,  0.00030610114992,-11.7889839,     69.183152,
+2461378.329301000, , , 294.628923183, -43.968375631,  295.102921335, -43.908891644,   217.766317311,      -0.061753315,  23.5549614480,  0.00011488285273,-11.9618320,     69.183153,
+2461378.339718000, , , 349.017057001, -51.688797725,  349.403421540, -51.545006539,   184.833451847,       9.410156276,  23.8056539324,  0.00004821628324, -8.3419913,     69.183153,
+2461378.342496000, , ,  27.722992890, -41.738775244,   28.014444308, -41.606651756,   157.348648447,      14.394114066,  23.8725084756,  0.00003878746757, -2.7543122,     69.183153,
+2461378.343190000, , ,  36.701272750, -36.775864543,   36.988005983, -36.655396204,   148.722588995,      15.188404699,  23.8892100700,  0.00003806558109, -0.8284836,     69.183153,
+2461378.343884000, , ,  44.727768473, -31.199934758,   45.017440244, -31.092411774,   139.896939378,      15.601540194,  23.9059116756,  0.00003813030781,  1.1494034,     69.183153,
+2461378.346662000, , ,  67.517424729,  -9.670110618,   67.846865430,  -9.610385348,   109.377500713,      13.879664237,  23.9727662076,  0.00004554023352,  7.4807974,     69.183153,
+2461378.357079000, , ,  96.534229035,  18.560287326,   96.937337955,  18.544470713,    72.006137970,       5.799615188,   0.2234587033,  0.00011073786918, 11.9377311,     69.183153,
+2461378.384857000, , , 110.681274985,  27.372403915,  111.106839386,  27.319429246,    62.422726625,       6.666951536,   0.8919559477,  0.00030203260811, 11.7919200,     69.183154,
+2461378.593190000, , , 117.486526390,  30.805829263,  117.918682333,  30.735975791,    78.261455858,      64.527322536,   5.9056372294,  0.00168651664240, 11.5115992,     69.183161,
+2461379.343190000, , , 119.417587829,  30.440427264,  119.846964887,  30.366009428,    48.654514563,      -8.101122070,  23.9549189415,  0.00676265150537, 11.2889002,     69.183178,
+2461380.343190000, , , 119.636550517,  30.525474582,  120.066133523,  30.450514192,    49.018783528,      -7.540873065,   0.0206285481,  0.01345148989357, 11.2734319,     69.183203,
+$$EOE
+*************************************************************************************************************************************************************************************
+Column meaning:
+ 
+TIME
+
+  Times PRIOR to 1962 are UT1, a mean-solar time closely related to the
+prior but now-deprecated GMT. Times AFTER 1962 are in UTC, the current
+civil or "wall-clock" time-scale. UTC is kept within 0.9 seconds of UT1
+using integer leap-seconds for 1972 and later years.
+
+  Conversion from the internal Barycentric Dynamical Time (TDB) of solar
+system dynamics to the non-uniform civil UT time-scale requested for output
+has not been determined for UTC times after the next July or January 1st.
+Therefore, the last known leap-second is used as a constant over future
+intervals.
+
+  Time tags refer to the UT time-scale conversion from TDB on Earth
+regardless of observer location within the solar system, although clock
+rates may differ due to the local gravity field and no analog to "UT"
+may be defined for that location.
+
+  Any 'b' symbol in the 1st-column denotes a B.C. date. First-column blank
+(" ") denotes an A.D. date.
+ 
+CALENDAR SYSTEM
+
+  Mixed calendar mode was active such that calendar dates after AD 1582-Oct-15
+(if any) are in the modern Gregorian system. Dates prior to 1582-Oct-5 (if any)
+are in the Julian calendar system, which is automatically extended for dates
+prior to its adoption on 45-Jan-1 BC.  The Julian calendar is useful for
+matching historical dates. The Gregorian calendar more accurately corresponds
+to the Earth's orbital motion and seasons. A "Gregorian-only" calendar mode is
+available if such physical events are the primary interest.
+
+  NOTE: "n.a." in output means quantity "not available" at the print-time.
+ 
+SOLAR PRESENCE (OBSERVING SITE)
+  Time tag is followed by a blank, then a solar-presence symbol:
+
+       '*'  Daylight (refracted solar upper-limb on or above apparent horizon)
+       'C'  Civil twilight/dawn
+       'N'  Nautical twilight/dawn
+       'A'  Astronomical twilight/dawn
+       ' '  Night OR geocentric ephemeris
+
+LUNAR PRESENCE (OBSERVING SITE)
+  The solar-presence symbol is immediately followed by a lunar-presence symbol:
+
+       'm'  Refracted upper-limb of Moon on or above apparent horizon
+       ' '  Refracted upper-limb of Moon below apparent horizon OR geocentric
+            ephemeris
+ 
+ 'R.A.___(ICRF), DEC____(ICRF),' =
+  Astrometric right ascension and declination of the target center with
+respect to the observing site (coordinate origin) in the reference frame of
+the planetary ephemeris (ICRF). Compensated for down-leg light-time delay
+aberration.
+
+  Units: RA  in decimal degrees,  ddd.fffff{ffff}
+         DEC in decimal degrees,  sdd.fffff{ffff}
+ 
+ 'R.A.__(a-app), DEC___(a-app),' =
+  Airless apparent right ascension and declination of the target center
+with respect to an instantaneous reference frame defined by the Earth equator
+of-date (z-axis) and meridian containing the Earth equinox of-date (x-axis,
+EOP-corrected IAU76/80). Compensated for down-leg light-time delay,
+gravitational deflection of light, stellar aberration, precession & nutation.
+Note: equinox (RA origin) is offset -53 mas from the of-date frame defined by
+the IAU06/00a P & N system.
+
+  Units: RA  in decimal degrees, ddd.fffff{ffff}
+         DEC in decimal degrees  sdd.fffff{ffff}
+
+ 
+ 'Azimuth_(a-app), Elevation_(a-app),' =
+  Airless apparent azimuth and elevation of target center. Compensated
+for light-time, the gravitational deflection of light, stellar aberration,
+precession and nutation. Azimuth is measured clockwise from north:
+
+  North(0) -> East(90) -> South(180) -> West(270) -> North (360)
+
+Elevation angle is with respect to a plane perpendicular to the reference
+surface local zenith direction. TOPOCENTRIC ONLY.  Units: DEGREES
+ 
+ 'L_Ap_Sid_Time,' =
+   Local Apparent Sidereal Time. The angle measured westward in the body
+true-equator of-date plane from the meridian containing the body-fixed
+observer to the meridian containing the true Earth equinox (defined by
+intersection of the true Earth equator of date with the ecliptic of date).
+TOPOCENTRIC ONLY. Units: HH.fffffffffff  (decimal hours)
+ 
+ 'delta,     deldot,' =
+   Apparent range ("delta", light-time aberrated) and range-rate ("delta-dot")
+of the target center relative to the observer. A positive "deldot" means the
+target center is moving away from the observer, negative indicates movement
+toward the observer.  Units: AU and KM/S
+ 
+ 'TDB-UT,' =
+   Difference between the uniform Barycentric Dynamical time-scale and the
+Earth-rotation dependent Universal Time. Prior to 1962, the difference is with
+respect to UT1 (TDB-UT1) and the 0.002 second maximum amplitude distinction
+between TT and TDB is not maintained. For 1962 and later, the difference is
+with respect to UTC (TDB-UTC) and periodic terms less than 1.e-6 second are
+ignored. Values beyond the next July or January 1st may change if a leap-second
+is later required by the IERS. Values from the present date forward through
+the next ~78 days are predictions. Beyond that prediction interval, the last
+prediction is taken as a constant for all future dates. Units: SECONDS
+
+Computations by ...
+
+    Solar System Dynamics Group, Horizons On-Line Ephemeris System
+    4800 Oak Grove Drive, Jet Propulsion Laboratory
+    Pasadena, CA  91109   USA
+
+    General site: https://ssd.jpl.nasa.gov/
+    Mailing list: https://ssd.jpl.nasa.gov/email_list.html
+    System news : https://ssd.jpl.nasa.gov/horizons/news.html
+    User Guide  : https://ssd.jpl.nasa.gov/horizons/manual.html
+    Connect     : browser        https://ssd.jpl.nasa.gov/horizons/app.html#/x
+                  API            https://ssd-api.jpl.nasa.gov/doc/horizons.html
+                  command-line   telnet ssd.jpl.nasa.gov 6775
+                  e-mail/batch   https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt
+                  scripts        https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS
+    Inquiries   : Jon.D.Giorgini@jpl.nasa.gov
+
+*************************************************************************************************************************************************************************************

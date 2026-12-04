@@ -1,0 +1,50 @@
+[package]
+name = "nebo"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+# under 80 characters and with no "A" in front: it is also the one line Homebrew shows
+description = "Terminal sky atlas: the live sky where you are, checked against JPL Horizons"
+license = "MIT"
+authors = ["Dmitry Duev"]
+repository = "https://github.com/dmitryduev/nebo"
+readme = "README.md"
+# released as binaries from GitHub (docs/RELEASING.md), not through crates.io
+publish = false
+keywords = ["astronomy", "planetarium", "tui", "stars", "terminal"]
+categories = ["command-line-utilities", "science", "visualization"]
+# the tests need their fixtures (1 MB of JPL tables): they stay in the repository, not in the crate
+exclude = ["tests", "docs/*.svg", "tools", ".github"]
+
+[dependencies]
+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
+
+unicode-width = "0.2" # how many cells a character takes; already in the tree through ratatui
+# SGP4 only: no serde, no JSON; the element sets are read as CSV by hand
+sgp4 = { version = "2.4", default-features = false, features = ["std"] }
+
+[target.'cfg(unix)'.dependencies]
+# both already in the tree through crossterm
+libc = "0.2" # localtime_r for the local-time clock, SIGPIPE
+signal-hook = "0.3" # hand the terminal back when killed
+
+[dev-dependencies]
+insta = "1.49"
+
+[profile.dev]
+debug = "line-tables-only"
+opt-level = 1
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# The profile that 'dist' builds with: what is shipped is the release build, the one the README times.
+[profile.dist]
+inherits = "release"
+
+# What 'dist' puts into every archive beside the program, README.md and LICENSE: the notices that the
+# licences of the embedded data ask to travel with it.
+[package.metadata.dist]
+include = ["docs/third-party.md"]

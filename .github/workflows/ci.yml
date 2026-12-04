@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      # pinned to the crate's rust-version: a newer clippy brings new lints and fails -D warnings
+      - run: rustup toolchain install 1.92 --profile minimal --component rustfmt,clippy && rustup default 1.92
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      # the oracle fixtures are committed: no network, no Python
+      - run: cargo test --locked
+      # ponytail: no build cache; add one when the cold build hurts. Releases are release.yml's business

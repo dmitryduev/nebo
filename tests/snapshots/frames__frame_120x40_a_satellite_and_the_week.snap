@@ -1,0 +1,85 @@
+---
+source: tests/frames.rs
+expression: "format!(\"{first}\\n{}\", frame(&mut app, 120, 40))"
+---
+ nebo  2026-12-03 19:00:00 UTC  paused                      La Palma 28.76°N 17.88°W (as given)   110° wide, to mag 5.4
+ 7 satellites up, 6 in sunlight: look up · elements 3 d old · 10 passing the Earth this week (w)                ⠠ ⢣   ⢀⠜
+⢀⠇⢀⠔⠊        ⠈             ● Saturn• Neptune             ⡠⠔⠉  ⠉⡲⠂⠒⠉⠉⠐⠑⠢⡀                     ⠄                     ⢇ ⡠⠃
+⣞⠔⠁                                                  ⢀⡠⠒⠉  ⢀⢀⠔⠉ ⢸      ⠈⠑⠤⡀                  ⠄          ⢀⣀⣀⡀⣀⠤Aquila⠄
+⠁                     ⠁              ⠑            ⢀⡠⠒⠁    ⡠⠊⠁   ⠘⡄        ⠈⠒⢄⡀               ⠄ ⡀     ⠂⠉⠉⠁           ⢱  ⠠
+                           ⠈        ⠄⠄            ⠁     ⡀Aquarius⡀           ⠉           ⠠                     ⡀  ⠈ ⠈⡆
+                                  ⡀              ⠠⡃    ⢰⠁        ⠸⡀      ⢀ ⠐                                    ⢀    ⢸
+        ⠂                        ⠄               ⠁⡇    ⢸     ⠐    ⢣                    ⠠                              ⡇
+       ⢀         ⠠                   ⠁            ⢸    ⢸⢀        ⠄⠈⢇              ⠠     ⠈                             ⢸
+⢄            ⣀⠔⠁⠒⠒⠤⠤⡀  ⢀ ⠂⠈                ⢀⠄   ⢀⠁⠈⡆   ⢸           ⠈   ⠁  ⠄                                  ⠁    ⠈    ⠂
+ ⠉⠒⠤⢄⡀    ⢀⠔⠊        ⠑⠤⡀            ⢀      ⠐       ⢣   ⠈                ⠤⢄⡀⡀    ⠠              ⢀⠄                  ⢀   ⠈
+     ⠈⠑⠢⠄⠊⠁            ⠈⠒⡄            ⠠    ⢀⠄      ⠸⡀     ⠠               ⢱⠈⠉⠉⠐⠒⠢⠤⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⠃            ⠂
+        ⢱       ⢀        ⠈⠑⢄⡀       ⡈     ⠂⠁    ⡀⠄  ⡀    ⠈  ⠠    ⢀       ⠁⠐⢣ Capricornus⢀   ⢀⠔⠁
+        ⠘⡄                ⢀⠔⠛     ⠠           ⠈     ⠄          ⠈           ⠈⡆  ⠐ ⡀⠁       ⢀⠔⠁       ⠁
+         ⢇  ⠐           ⡠⠎⠁                          ⠁                  ⠐   ⠈⠒⢄         ⢀⠔⠁  ⠈          ⠁
+         ⢸           ⣀⠔⠊     ⠐   ⠠                        ⢀⡀⣀⣀                 ⠑⢤     ⢀⡰⠁            ⢀       ⡞
+          ⡇       ⣀⠤⠊                       ⡀           ⣠⠒⠁   ⠉⠉⠉⠑⠒⠤⢄            ⠑⢄⡀⢀⠐⠁                     ⠈⡆       ⠂
+          ⢱ ⣀⡠⠤⠒⠊⠉                    ⣀⡠⠤⠒⠊⠉⠈⠑⠤⣀      Piscis Austrinus⡀            ⠈⠁                        ⠸⡀
+          ⠈⠉⡀                   ⣀⡠⠤⠒⠊⠉   ⠁    ⢀ ⠉⠒⠤⡀   ⠘⠄⠤⠤⠤⠤⠂⠤⠤⢄⣀⣀⣀  ⠸⡀                        ⢄             ⠤⡀
+                ⠂           ⠠⠒⠊⠉       Sculptor   ⡜⠁  ⢀          ⠐⠂ ⠉⠉⠉⠁    ⢸⠒⠒⠢⢄             ⡰⠒⠒⠉⠉⠉⠉⠉⠢⡀⠐      ⠁⠑⠂ ⠐
+                                    ⠐            ⢰⠁                     Microscopium         ⢀⠇        ⠈⠲⡀⠐    ⡇ ⠂ ⢀
+      ⠈                                 ⠈       ⠠⠃                ⢀⠤⠉      ⢸                ⠐⡜           ⠈⠢⡀   ⡇
+             ⢀⡀⡀                                                ⣀⠔⠉       ⢀⠇⡀ ⢀             ⢰⠁        Sagittarius
+            ⡰⠁      ⠈                                     ⠈  ⢀⠤⠊⠁       ⠂ ⠘     ⠄        ⠈ ⢀⠂              ⠤⠤⠒⠒⠒⠉⠒⠒⠢⠤⢤⠤
+      ⠈   ⢠⠊ ⠁                         ⣀         ⠁    ⠈     ⡠⠁                            ⠂⡜                         ⡜
+   Fornax⠔⠁                    ⢀      ⡰⠁⠄⠢⣀      ⠄    ⠁⡀  Grus⣀⣀⣀⣤             ⢀          ⢰⠁                        ⢠⠃ ⠂
+       ⡠⠊  ⠠                        ⢀⠎     ⠐           ⠑⡄ ⢸                   ⢀   ⠄       ⠄⣀⡀        ⢀⡀            ⣀⠤⡀
+⠤⠤⠒⠒⠒⠒⠚                     ⢀⣀⡀    ⡰⠁ ⠂    ⡜            ⠈⢢⡎                     ⣀ ⢀⣤      ⠈⠢Corona Australis   ⠑ ⢀⠜  ⠘⢄
+                       ⠠     ⢱⠈⠉⠑Phoenix⠐  ⡇    ⠈       ⡀⠊⠁                ⢀⡠⠔⠊⠉  ⠈         ⠑⡄  Europa Clipper⠤◈⣤⣀⡀    ⠉
+⢄⣀                            ⢣    ⢇  ⢀    ⡇   ⠄       ⠐  ⠈   ⠐     ⣀⣀⣀⣀⠤⠒⠊⠁⠠⢀               ⠈⠤    ⠃   ⠄      ⠠⢸      ⣀⡠
+  ⠉⠉⠑⠒⠢⠤⠤⣀SE ⠈⠢⡀       ⠈  ⠂    ⠄   ⠈⢆     ⢰⠁                    ⢀⠜⠉⠉ Indus⠄               ⠄         ⠁     ⠐ ⢀SW⠉⠤⠔⠒⠊⠉⠉
+           ⠈⠉⠉⠒⠒⠒⠤⠤⠤⣀⣀⣀   ⠁         ⠈⡆    ⢸           ⠄⣀⣀    ⠐           ⢸        ⠐              ⣀⣀⣀⠤⠤⠤⠒⠒⠒⠉⠉⠁
+                       ⠉⠉⠉⠉⠒⠒⠒⠒⠤⠤⠤⠤⢤⣀⣀⠄⣀⣀⡀⢀              ⠉⠉⠒⠒⠢⠤          ⠠    ⣤⣀⣀⣀⣀⣀⡤⠤⠤⠤⠤⠒⠒⠒⠒⠉⠉⠉⠉
+                                         ⠈⠉⠉⠉⠉⠉⠉⠉⠉⠑⠒⠒⠒⠒⠒⠒⠒⠒⠒S⠒⠒⠒⠒⠒⠒⠒⠒⠊⠉⠉⠉⠉⠉⠉⠉⠉⠁
+
+
+
+
+ ISS  satellite, ISS (ZARYA), no. 25544  8,312 km away, in sunlight, 418 km up  az 316.6° alt -36.8°, below the horizon
+ next pass: 19:18 W, highest 26° SW at 19:20, down 19:23 S UTC   in sunlight, the sky dark   t track   esc lets go
+
+ nebo  2026-12-03 19:00:00 UTC  paused                      La Palma 28.76°N 17.88°W (as given)   110° wide, to mag 5.4
+ 7 satellites up, 6 in sunlight: look up · elements 3 d old · 10 passing the Earth this week (w)                ⠠ ⢣   ⢀⠜
+⢀⠇⢀⠔⠊        ⠈             ● Saturn• Neptune             ⡠⠔⠉  ⠉⡲⠂⠒⠉⠉⠐⠑⠢⡀                     ⠄                     ⢇ ⡠⠃
+⣞⠔⠁                                                  ⢀⡠⠒⠉  ⢀⢀⠔⠉ ⢸      ⠈⠑⠤⡀                  ⠄          ⢀⣀⣀⡀⣀⠤Aquila⠄
+⠁                     ⠁              ⠑            ⢀⡠⠒⠁    ⡠⠊⠁   ⠘⡄        ⠈⠒⢄⡀               ⠄ ⡀     ⠂⠉⠉⠁           ⢱  ⠠
+                           ⠈        ⠄⠄            ⠁     ⡀Aquarius⡀           ⠉           ⠠                     ⡀  ⠈ ⠈⡆
+                                  ⡀              ⠠⡃    ⢰⠁        ⠸⡀      ⢀ ⠐                                    ⢀    ⢸
+        ⠂                        ⠄               ⠁⡇    ⢸     ⠐    ⢣                    ⠠                              ⡇
+       ⢀         ⠠                   ⠁            ⢸    ⢸⢀        ⠄⠈⢇              ⠠     ⠈                             ⢸
+⢄            ⣀⠔⠁⠒⠒⠤⠤⡀  ⢀ ⠂⠈                ⢀⠄   ⢀⠁⠈⡆   ⢸           ⠈   ⠁  ⠄                                  ⠁    ⠈    ⠂
+ ⠉⠒⠤⢄⡀    ⢀⠔⠊        ⠑⠤⡀            ⢀      ⠐       ⢣   ⠈                ⠤⢄⡀⡀    ⠠              ⢀⠄                  ⢀   ⠈
+     ⠈⠑⠢⠄⠊⠁            ⠈⠒⡄            ⠠    ⢀⠄      ⠸⡀     ⠠               ⢱⠈⠉⠉⠐⠒⠢⠤⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⠃            ⠂
+        ⢱       ⢀        ⠈⠑⢄⡀       ⡈     ⠂⠁    ⡀⠄  ⡀    ⠈  ⠠    ⢀       ⠁⠐⢣ Capricornus⢀   ⢀⠔⠁
+        ⠘⡄                ⢀⠔⠛     ⠠           ⠈     ⠄          ⠈           ⠈⡆  ⠐ ⡀⠁       ⢀⠔⠁       ⠁
+         ⢇  ⠐           ⡠⠎⠁                          ⠁                  ⠐   ⠈⠒⢄         ⢀⠔⠁  ⠈          ⠁
+         ⢸           ⣀⠔⠊     ⠐   ⠠                        ⢀⡀⣀⣀                 ⠑⢤     ⢀⡰⠁            ⢀       ⡞
+          ⡇       ⣀⠤⠊                       ⡀           ⣠⠒⠁   ⠉⠉⠉⠑⠒⠤⢄            ⠑⢄⡀⢀⠐⠁                     ⠈⡆       ⠂
+          ⢱ ⣀⡠⠤⠒⠊⠉                    ⣀⡠⠤⠒⠊⠉⠈⠑⠤⣀      Piscis Austrinus⡀            ⠈⠁                        ⠸⡀
+          ⠈⠉⡀                   ⣀⡠⠤⠒⠊⠉   ⠁    ⢀ ⠉⠒⠤⡀   ⠘⠄⠤⠤⠤⠤⠂⠤⠤⢄⣀⣀⣀  ⠸⡀                        ⢄             ⠤⡀
+                ⠂           ⠠⠒⠊⠉       Sculptor   ⡜⠁  ⢀          ⠐⠂ ⠉⠉⠉⠁    ⢸⠒⠒⠢⢄             ⡰⠒⠒⠉⠉⠉⠉⠉⠢⡀⠐      ⠁⠑⠂ ⠐
+                                    ⠐            ⢰⠁                     Microscopium         ⢀⠇        ⠈⠲⡀⠐    ⡇ ⠂ ⢀
+      ⠈                                 ⠈       ⠠⠃                ⢀⠤⠉      ⢸                ⠐⡜           ⠈⠢⡀   ⡇
+             ⢀⡀⡀                                                ⣀⠔⠉       ⢀⠇⡀ ⢀             ⢰⠁        Sagittarius
+            ⡰⠁      ⠈                                     ⠈  ⢀⠤⠊⠁       ⠂ ⠘     ⠄        ⠈ ⢀⠂              ⠤⠤⠒⠒⠒⠉⠒⠒⠢⠤⢤⠤
+      ⠈   ⢠⠊ ⠁                         ⣀         ⠁    ⠈     ⡠⠁                            ⠂⡜                         ⡜
+   Fornax⠔⠁                    ⢀      ⡰⠁⠄⠢⣀      ⠄    ⠁⡀  Grus⣀⣀⣀⣤             ⢀          ⢰⠁                        ⢠⠃ ⠂
+       ⡠⠊  ⠠                        ⢀⠎     ⠐           ⠑⡄ ⢸                   ⢀   ⠄       ⠄⣀⡀        ⢀⡀            ⣀⠤⡀
+⠤ Tue  1 Dec 18:03  2026 WK4        7.45 lunar distances  15 to 35 m                      ⠈⠢Corona Australis   ⠑ ⢀⠜  ⠘⢄
+  Thu  3 Dec 12:42  2026 WK1        5.27 lunar distances  20 to 40 m                        ⠑⡄  Europa Clipper⠤◈⣤⣀⡀    ⠉
+⢄ Thu  3 Dec 17:17  2026 WY4        3.84 lunar distances  8 to 20 m                          ⠈⠤    ⠃   ⠄      ⠠⢸      ⣀⡠
+  Thu  3 Dec 20:14  Europa Clipper  9,607 km              spacecraft                      ⠄         ⠁     ⠐ ⢀SW⠉⠤⠔⠒⠊⠉⠉
+  Thu  3 Dec 22:43  2026 WA5        6.13 lunar distances  7 to 15 m                              ⣀⣀⣀⠤⠤⠤⠒⠒⠒⠉⠉⠁
+  Fri  4 Dec 00:34  2019 XF2        3.10 lunar distances  10 to 25 m                 ⠤⠤⠤⠤⠒⠒⠒⠒⠉⠉⠉⠉
+  Fri  4 Dec 06:13  2026 WJ5        4.46 lunar distances  9 to 20 m
+  Fri  4 Dec 08:26  2026 WN5        3.53 lunar distances  4 to 9 m
+  Fri  4 Dec 23:13  2026 WZ4        0.51 lunar distances  10 to 20 m
+  Sat  5 Dec 07:54  2026 WN4        6.64 lunar distances  10 to 25 m
+  passing the Earth this week (UTC)   enter: go to that moment
+ ISS  satellite, ISS (ZARYA), no. 25544  8,312 km away, in sunlight, 418 km up  az 316.6° alt -36.8°, below the horizon
+ next pass: 19:18 W, highest 26° SW at 19:20, down 19:23 S UTC   in sunlight, the sky dark   t track   esc lets go

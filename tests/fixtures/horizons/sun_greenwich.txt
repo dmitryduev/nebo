@@ -1,0 +1,249 @@
+API VERSION: 1.2
+API SOURCE: NASA/JPL Horizons API
+
+
+
+*******************************************************************************
+Ephemeris / API_USER Mon Nov 30 18:58:01 2026 Pasadena, USA      / Horizons    
+*******************************************************************************
+Target body name: Sun (10)                        {source: DE441}
+Center body name: Earth (399)                     {source: DE441}
+Center-site name: (user defined site below)
+*******************************************************************************
+Start time      : A.D. 1950-Jan-01 00:00:00.0000 UT      
+Stop  time      : A.D. 2100-Jan-25 01:16:19.2000 UT      
+Step-size       : DISCRETE TIME-LIST
+*******************************************************************************
+Target pole/equ : IAU_SUN                         {East-longitude positive}
+Target radii    : 695700.0, 695700.0, 695700.0 km {Equator_a, b, pole_c}       
+Center geodetic : 0.0, 51.4769, .046              {E-lon(deg),Lat(deg),Alt(km)}
+Center cylindric: 0.0, 3980.6882, 4966.79815      {E-lon(deg),Dxy(km),Dz(km)}
+Center pole/equ : ITRF93                          {East-longitude positive}
+Center radii    : 6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}       
+Target primary  : Sun
+Vis. interferer : MOON (R_eq= 1737.400) km        {source: DE441}
+Rel. light bend : Sun                             {source: DE441}
+Rel. lght bnd GM: 1.3271E+11 km^3/s^2                                          
+Atmos refraction: NO (AIRLESS)
+RA format       : DEG
+Time format     : JD  
+Calendar mode   : Mixed Julian/Gregorian
+EOP file        : eop.261130.p270226                                           
+EOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-NOV-30. PREDICTS-> 2027-FEB-25
+Units conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s 
+Table cut-offs 1: Elevation (-90.0deg=NO ),Airmass (>38.000=NO), Daylight (NO )
+Table cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )
+Table cut-offs 3: RA/DEC angular rate (     0.0=NO )                           
+Table format    : Comma Separated Values (spreadsheet)
+********************************************************************************************************************************************************************************************************************************************
+Date_________JDUT, , , R.A.___(ICRF), DEC____(ICRF),  R.A.__(a-app), DEC___(a-app), Azimuth_(a-app), Elevation_(a-app),  L_Ap_Sid_Time,    APmag,  S-brt,      Illu%,  Ang-diam,             delta,     deldot,     S-O-T,/r,        TDB-UT,
+********************************************************************************************************************************************************************************************************************************************
+$$SOE
+2433282.500000000, ,m, 281.648426385, -23.014730076,  280.884649387, -23.071913113,   358.434232263,     -61.588122313,   6.6716633274,  -26.779,-10.590,  100.00000,  1951.083,  0.98328111426188, -0.0208443,    0.0000,/?,     28.932320,
+2435937.187000000,*,m,  17.689506760,   7.505953028,   17.131185608,   7.277740643,   256.074070831,      19.996535195,   5.5989586061,  -26.739,-10.590,  100.00000,  1915.438,  1.00157871000172,  0.7474623,    0.0000,/?,     31.525069,
+2438956.874000000,*, , 114.980707250,  21.457212980,  114.460322559,  21.539719182,   111.658382473,      43.133338441,   4.5095841557,  -26.707,-10.590,  100.00000,  1887.564,  1.01636919459812, -0.2819195,    0.0000,/?,     36.177053,
+2441609.561000000, ,m, 204.245789475, -10.098443261,  203.884644120,  -9.960001449,    36.059990793,     -43.477751286,   3.3056970841,  -26.751,-10.590,  100.00000,  1926.375,  0.99589267677072, -0.6172002,    0.0000,/?,     43.182369,
+2444264.248000000,A,m, 307.564501728, -18.969656511,  307.270238354, -19.037182097,   255.044847425,     -12.494434999,   2.2324807560,  -26.776,-10.590,  100.00000,  1948.674,  0.98449640042217,  0.4503046,    0.0000,/?,     51.184637,
+2447283.935000000,*, ,  39.954929843,  15.557724684,   39.788168002,  15.507855442,   144.983951401,      49.739314789,   1.1436156389,  -26.725,-10.590,  100.00000,  1903.358,  1.00793553195038,  0.3280904,    0.0000,/?,     56.185463,
+2449937.622000000,A, , 137.651260232,  16.279558336,  137.586731443,  16.296953969,    41.665467063,     -12.784794321,   0.0049937521,  -26.712,-10.590,  100.00000,  1891.853,  1.01406515811261, -0.4602820,    0.0000,/?,     61.183084,
+2451861.309000000, ,m, 228.280058200, -17.933920435,  228.281529326, -17.933666779,   278.258261937,     -29.541656939,  22.8977181427,  -26.765,-10.590,  100.00000,  1938.679,  0.98957189224678, -0.1413777,    0.0000,/?,     64.182709,
+2453419.996000000,*,m, 331.962640187, -11.520350902,  332.024505857, -11.498829029,   174.590375682,      26.879563521,  21.8067847450,  -26.767,-10.590,  100.00000,  1940.923,  0.98842776797736,  0.3291034,    0.0000,/?,     64.185208,
+2455343.683000000,*, ,  63.750436142,  21.244584146,   63.902408121,  21.270335787,    58.923829194,       3.057973261,  20.7004272974,  -26.714,-10.590,  100.00000,  1893.592,  1.01313382217672,  0.0516897,    0.0000,/?,     66.185037,
+2457267.370000000, ,m, 160.491019375,   8.235403835,  160.690585782,   8.154328570,   310.609761465,     -18.129086127,  19.5934066947,  -26.722,-10.590,  100.00000,  1901.056,  1.00915628162823, -0.1948544,    0.0000,/?,     68.182617,
+2459190.057000000,*, , 253.289124837, -22.549930858,  253.592287953, -22.582250436,   201.490372667,      13.299770257,  18.4203877535,  -26.774,-10.590,  100.00000,  1947.258,  0.98521242203335, -0.1227746,    0.0000,/?,     69.183194,
+2460383.744000000,C, , 354.319630469,  -2.459667680,  354.623852675,  -2.328607023,    87.975994790,      -4.586281734,  17.3456151759,  -26.755,-10.590,  100.00000,  1929.495,  0.99428217091255,  0.1712981,    0.0000,/?,     69.185538,
+2461212.431000000,N,m,  89.163818242,  23.431325528,   89.562986965,  23.435092750,   336.414834052,     -11.867591500,  16.2867132531,  -26.707,-10.590,  100.00000,  1887.921,  1.01617728479804,  0.2202206,    0.0000,/?,     69.184397,
+2462039.118000000,*,m, 181.544226704,  -0.671350548,  181.911278525,  -0.830751189,   231.058190391,      25.632377399,  15.0962600080,  -26.736,-10.590,  100.00000,  1912.796,  1.00296224439115, -0.2955249,    0.0000,/?,     69.182373,
+2464693.805000000,N, , 280.818273076, -23.063998327,  281.354192576, -23.023752489,   118.772429874,      -6.861794285,  14.0228637621,  -26.779,-10.590,  100.00000,  1950.913,  0.98336641674922, -0.2842662,    0.0000,/?,     69.183902,
+2469904.492000000, ,m,  16.276270241,   6.923250896,   16.928458002,   7.190208183,   356.099364552,     -31.261663849,  12.9045607975,  -26.740,-10.590,  100.00000,  1916.467,  1.00104122985086,  0.5132710,    0.0000,/?,     69.185637,
+2475481.179000000,*, , 113.644046436,  21.651326881,  114.614418496,  21.503370098,   262.909442272,      33.405541008,  11.8357363197,  -26.707,-10.590,  100.00000,  1887.455,  1.01642814940347,  0.1561507,    0.0000,/?,     69.183723,
+2481056.866000000,*, , 203.890035631,  -9.954592423,  204.952548503, -10.362950496,   133.845166388,      17.259890206,  10.7008568296,  -26.751,-10.590,  100.00000,  1925.955,  0.99610964353659, -0.6945933,    0.0000,/?,     69.182364,
+2488093.553000000, ,m, 306.024837978, -19.313645917,  307.458013229, -18.983454805,    27.244840343,     -55.129173583,   9.5684382782,  -26.776,-10.590,  100.00000,  1948.941,  0.98436146847139,  0.0956187,    0.0000,/?,     69.184594,
+$$EOE
+********************************************************************************************************************************************************************************************************************************************
+Column meaning:
+ 
+TIME
+
+  Times PRIOR to 1962 are UT1, a mean-solar time closely related to the
+prior but now-deprecated GMT. Times AFTER 1962 are in UTC, the current
+civil or "wall-clock" time-scale. UTC is kept within 0.9 seconds of UT1
+using integer leap-seconds for 1972 and later years.
+
+  Conversion from the internal Barycentric Dynamical Time (TDB) of solar
+system dynamics to the non-uniform civil UT time-scale requested for output
+has not been determined for UTC times after the next July or January 1st.
+Therefore, the last known leap-second is used as a constant over future
+intervals.
+
+  Time tags refer to the UT time-scale conversion from TDB on Earth
+regardless of observer location within the solar system, although clock
+rates may differ due to the local gravity field and no analog to "UT"
+may be defined for that location.
+
+  Any 'b' symbol in the 1st-column denotes a B.C. date. First-column blank
+(" ") denotes an A.D. date.
+ 
+CALENDAR SYSTEM
+
+  Mixed calendar mode was active such that calendar dates after AD 1582-Oct-15
+(if any) are in the modern Gregorian system. Dates prior to 1582-Oct-5 (if any)
+are in the Julian calendar system, which is automatically extended for dates
+prior to its adoption on 45-Jan-1 BC.  The Julian calendar is useful for
+matching historical dates. The Gregorian calendar more accurately corresponds
+to the Earth's orbital motion and seasons. A "Gregorian-only" calendar mode is
+available if such physical events are the primary interest.
+
+  NOTE: "n.a." in output means quantity "not available" at the print-time.
+ 
+SOLAR PRESENCE (OBSERVING SITE)
+  Time tag is followed by a blank, then a solar-presence symbol:
+
+       '*'  Daylight (refracted solar upper-limb on or above apparent horizon)
+       'C'  Civil twilight/dawn
+       'N'  Nautical twilight/dawn
+       'A'  Astronomical twilight/dawn
+       ' '  Night OR geocentric ephemeris
+
+LUNAR PRESENCE (OBSERVING SITE)
+  The solar-presence symbol is immediately followed by a lunar-presence symbol:
+
+       'm'  Refracted upper-limb of Moon on or above apparent horizon
+       ' '  Refracted upper-limb of Moon below apparent horizon OR geocentric
+            ephemeris
+ 
+ 'R.A.___(ICRF), DEC____(ICRF),' =
+  Astrometric right ascension and declination of the target center with
+respect to the observing site (coordinate origin) in the reference frame of
+the planetary ephemeris (ICRF). Compensated for down-leg light-time delay
+aberration.
+
+  Units: RA  in decimal degrees,  ddd.fffff{ffff}
+         DEC in decimal degrees,  sdd.fffff{ffff}
+ 
+ 'R.A.__(a-app), DEC___(a-app),' =
+  Airless apparent right ascension and declination of the target center
+with respect to an instantaneous reference frame defined by the Earth equator
+of-date (z-axis) and meridian containing the Earth equinox of-date (x-axis,
+EOP-corrected IAU76/80). Compensated for down-leg light-time delay,
+gravitational deflection of light, stellar aberration, precession & nutation.
+Note: equinox (RA origin) is offset -53 mas from the of-date frame defined by
+the IAU06/00a P & N system.
+
+  Units: RA  in decimal degrees, ddd.fffff{ffff}
+         DEC in decimal degrees  sdd.fffff{ffff}
+
+ 
+ 'Azimuth_(a-app), Elevation_(a-app),' =
+  Airless apparent azimuth and elevation of target center. Compensated
+for light-time, the gravitational deflection of light, stellar aberration,
+precession and nutation. Azimuth is measured clockwise from north:
+
+  North(0) -> East(90) -> South(180) -> West(270) -> North (360)
+
+Elevation angle is with respect to a plane perpendicular to the reference
+surface local zenith direction. TOPOCENTRIC ONLY.  Units: DEGREES
+ 
+ 'L_Ap_Sid_Time,' =
+   Local Apparent Sidereal Time. The angle measured westward in the body
+true-equator of-date plane from the meridian containing the body-fixed
+observer to the meridian containing the true Earth equinox (defined by
+intersection of the true Earth equator of date with the ecliptic of date).
+TOPOCENTRIC ONLY. Units: HH.fffffffffff  (decimal hours)
+ 
+ 'APmag,  S-brt,' =
+   The Sun's approximate apparent visual magnitude and surface brightness.
+
+             APmag= M - 5 + 5*log10(d)
+
+  ... where M= 4.83 and d= distance from Sun in parsecs.
+
+   For Earth-based observers, the estimated dimming due to atmospheric
+absorption (extinction) is available as a separate, requestable quantity.
+
+   Surface brightness is the average airless visual magnitude of a
+square-arcsecond of the disk.
+
+   Units: MAGNITUDES & MAGNITUDES PER SQUARE ARCSECOND
+ 
+ 'Illu%,' =
+   Fraction of the target objects' assumed circular disk illuminated by Sun
+(phase), as seen by the observer.  Units: PERCENT
+ 
+ 'Ang-diam,' =
+   The equatorial angular width of the target body full disk, if it were fully
+illuminated and visible to the observer. If the target body diameter is unknown
+"n.a." is output.
+
+   Units: ARCSECONDS
+ 
+ 'delta,     deldot,' =
+   Apparent range ("delta", light-time aberrated) and range-rate ("delta-dot")
+of the target center relative to the observer. A positive "deldot" means the
+target center is moving away from the observer, negative indicates movement
+toward the observer.  Units: AU and KM/S
+ 
+ 'S-O-T,/r,' =
+   Sun-Observer-Target apparent SOLAR ELONGATION ANGLE seen from the observers'
+location at print-time.
+
+   The '/r' column provides a code indicating the targets' apparent position
+relative to the Sun in the observers' sky, as described below:
+
+   Case A: For an observing location on the surface of a rotating body, that
+body rotational sense is considered:
+
+    /T indicates target TRAILS Sun   (evening sky: rises and sets AFTER Sun)
+    /L indicates target LEADS Sun    (morning sky: rises and sets BEFORE Sun)
+
+   Case B: For an observing point that does not have a rotational model (such
+as a spacecraft), the "leading" and "trailing" condition is defined by the
+observers' heliocentric ORBITAL motion:
+
+    * If continuing in the observers' current direction of heliocentric
+       motion would encounter the targets' apparent longitude first, followed
+       by the Sun's, the target LEADS the Sun as seen by the observer.
+
+    * If the Sun's apparent longitude would be encountered first, followed
+       by the targets', the target TRAILS the Sun.
+
+   Two other codes can be output:
+    /* indicates observer is Sun-centered    (undefined)
+    /? Target is aligned with Sun center     (no lead or trail)
+
+   The S-O-T solar elongation angle is numerically the minimum separation
+angle of the Sun and target in the sky in any direction. It does NOT indicate
+the amount of separation in the leading or trailing directions, which would
+be defined along the equator of a spherical coordinate system.
+
+   Units: DEGREES
+ 
+ 'TDB-UT,' =
+   Difference between the uniform Barycentric Dynamical time-scale and the
+Earth-rotation dependent Universal Time. Prior to 1962, the difference is with
+respect to UT1 (TDB-UT1) and the 0.002 second maximum amplitude distinction
+between TT and TDB is not maintained. For 1962 and later, the difference is
+with respect to UTC (TDB-UTC) and periodic terms less than 1.e-6 second are
+ignored. Values beyond the next July or January 1st may change if a leap-second
+is later required by the IERS. Values from the present date forward through
+the next ~78 days are predictions. Beyond that prediction interval, the last
+prediction is taken as a constant for all future dates. Units: SECONDS
+
+Computations by ...
+
+    Solar System Dynamics Group, Horizons On-Line Ephemeris System
+    4800 Oak Grove Drive, Jet Propulsion Laboratory
+    Pasadena, CA  91109   USA
+
+    General site: https://ssd.jpl.nasa.gov/
+    Mailing list: https://ssd.jpl.nasa.gov/email_list.html
+    System news : https://ssd.jpl.nasa.gov/horizons/news.html
+    User Guide  : https://ssd.jpl.nasa.gov/horizons/manual.html
+    Connect     : browser        https://ssd.jpl.nasa.gov/horizons/app.html#/x
+                  API            https://ssd-api.jpl.nasa.gov/doc/horizons.html
+                  command-line   telnet ssd.jpl.nasa.gov 6775
+                  e-mail/batch   https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt
+                  scripts        https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS
+    Inquiries   : Jon.D.Giorgini@jpl.nasa.gov
+
+********************************************************************************************************************************************************************************************************************************************
