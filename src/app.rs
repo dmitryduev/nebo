@@ -514,8 +514,10 @@ impl App {
                 _ => {}
             },
             Mode::Normal => {
-                let fast = if key.modifiers.contains(KeyModifiers::SHIFT) { 4.0 } else { 1.0 };
-                let step = self.view.fov / 12.0 * fast;
+                // A press is a ninety-sixth of the field of view, so that a held key glides and does not jump;
+                // with shift it is a twelfth, a stride.
+                let fast = if key.modifiers.contains(KeyModifiers::SHIFT) { 8.0 } else { 1.0 };
+                let step = self.view.fov / 96.0 * fast;
                 let l = &mut self.layers;
                 match key.code {
                     KeyCode::Char('q') => return true,
@@ -1039,6 +1041,11 @@ mod tests {
         key(&mut app, KeyCode::Right);
         key(&mut app, KeyCode::Up);
         assert!(app.view.az > v0.az && app.view.alt > v0.alt);
+        // a press is a small step, a ninety-sixth of the view, and with shift eight of them
+        let step = app.view.alt - v0.alt;
+        assert!((step - v0.fov / 96.0).abs() < 1e-12, "{step}");
+        app.on_key(KeyEvent::new(KeyCode::Up, KeyModifiers::SHIFT));
+        assert!((app.view.alt - v0.alt - 9.0 * step).abs() < 1e-12);
         key(&mut app, KeyCode::Char('+'));
         assert!((app.view.fov - v0.fov / 1.25).abs() < 1e-12);
         key(&mut app, KeyCode::Home);
@@ -1047,7 +1054,7 @@ mod tests {
             key(&mut app, KeyCode::Up);
             key(&mut app, KeyCode::Char('-'));
         }
-        assert!(app.view.alt <= FRAC_PI_2 && app.view.fov == FOV_MAX);
+        assert!(app.view.alt == FRAC_PI_2 && app.view.fov == FOV_MAX);
         frame(&mut app, 80, 24); // the widest view at the zenith still draws
         key(&mut app, KeyCode::Char(']'));
         key(&mut app, KeyCode::Char('}'));
