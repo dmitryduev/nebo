@@ -123,7 +123,7 @@ details; `nebo update` is the only other thing that talks to anybody, and only w
 
 | | |
 |---|---|
-| arrows, `h j k l`, or drag | look around; with shift, eight times as far a press |
+| arrows, `h j k l`, or drag | look around; with shift, or `H J K L`, eight times as far a press |
 | `+` `-`, or the wheel | zoom, from 240° (the whole sky and then some) to 2° |
 | `/` | search: `vega`, `alpha cen`, `m31`, `orion`, `jupiter`, `HIP 87937` |
 | click, or `enter` | select; the bottom lines say what it is, where, and when it rises, transits and sets |

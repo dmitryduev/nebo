@@ -124,7 +124,7 @@ const BAR: [u8; 3] = [14, 18, 30];
 const KEYS: &str = "/ search  arrows pan  +/- zoom  space pause  , . speed  : date  ? help  q quit";
 const HELP: &[(&str, &str)] = &[
     ("look", ""),
-    ("arrows, h j k l", "pan (shift: faster); or drag with the mouse"),
+    ("arrows, h j k l", "pan (faster: shift, or H J K L); or drag the mouse"),
     ("+ -, wheel", "zoom"),
     ("home", "back to the opening view"),
     ("/", "search: a star, a planet, M31, a constellation"),
@@ -1046,6 +1046,15 @@ mod tests {
         assert!((step - v0.fov / 96.0).abs() < 1e-12, "{step}");
         app.on_key(KeyEvent::new(KeyCode::Up, KeyModifiers::SHIFT));
         assert!((app.view.alt - v0.alt - 9.0 * step).abs() < 1e-12);
+        // down and left undo up and right, and sideways the step and the stride are the same
+        app.on_key(KeyEvent::new(KeyCode::Down, KeyModifiers::SHIFT));
+        key(&mut app, KeyCode::Down);
+        let across = app.view.az - v0.az;
+        assert!((across - step / v0.alt.cos()).abs() < 1e-12 && (app.view.alt - v0.alt).abs() < 1e-12);
+        app.on_key(KeyEvent::new(KeyCode::Left, KeyModifiers::SHIFT));
+        key(&mut app, KeyCode::Right);
+        key(&mut app, KeyCode::Left);
+        assert!((app.view.az - v0.az + 7.0 * across).abs() < 1e-12);
         key(&mut app, KeyCode::Char('+'));
         assert!((app.view.fov - v0.fov / 1.25).abs() < 1e-12);
         key(&mut app, KeyCode::Home);

@@ -10,9 +10,11 @@ in the others, and that page says how one of them is changed: `dist-workspace.to
 
 What is nebo's own:
 
-- **Before the tag.** `cargo test` (it also brings `Cargo.lock` up to the new version). The version is
-  also written out in prose, which nothing checks: the address of the pinned installer in the README's
-  Install section, and `nebo/X.Y.Z (+...)`, twice in the README and once in [data.md](data.md). If the
+- **Before the tag.** A section for the version in [CHANGELOG.md](../CHANGELOG.md): dist puts it at the
+  top of the release page, which is where `nebo update` sends people to see what changed. `cargo test`
+  (it also brings `Cargo.lock` up to the new version). The version is also written out in prose, which
+  nothing checks: the address of the pinned installer in the README's Install section, and
+  `nebo/X.Y.Z (+...)`, twice in the README and once in [data.md](data.md). If the
   release changes what the README measures, measure again: the timings
   (`cargo run --release -- --bench`, `python3 tools/bench.py`), the test count, the pictures
   (`tools/render.sh`). The error tables in [accuracy.md](accuracy.md) are printed by the tests
