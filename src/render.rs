@@ -109,11 +109,12 @@ const BG_NIGHT: Rgb = [6, 9, 18];
 const BG_DAY: Rgb = [26, 54, 98];
 const GROUND: Rgb = [15, 17, 13];
 const HORIZON: Rgb = [120, 110, 72];
-const FIGURE: Rgb = [44, 66, 108];
+/// The lines drawn over the sky, each at night and by day: a brighter sky takes a lighter line.
+const FIGURE: [Rgb; 2] = [[54, 86, 146], [84, 118, 178]];
+const GRID_ALTAZ: [Rgb; 2] = [[26, 88, 80], [54, 118, 112]];
+const GRID_EQUATORIAL: [Rgb; 2] = [[102, 46, 126], [124, 88, 148]];
+const ECLIPTIC: [Rgb; 2] = [[122, 100, 44], [168, 140, 70]];
 const FIGURE_NAME: Rgb = [92, 120, 170];
-const GRID_ALTAZ: Rgb = [38, 70, 60];
-const GRID_EQUATORIAL: Rgb = [70, 52, 92];
-const ECLIPTIC: Rgb = [122, 100, 44];
 const LABEL: Rgb = [150, 158, 172];
 pub const ACCENT: Rgb = [255, 104, 84];
 const DSO: Rgb = [96, 176, 164];
@@ -166,9 +167,9 @@ fn mix(a: Rgb, b: Rgb, t: f32) -> Rgb {
     [0, 1, 2].map(|i| (a[i] as f32 + (b[i] as f32 - a[i] as f32) * t).round() as u8)
 }
 
-/// The sky's background for a Sun altitude: night below -18 degrees, a muted day above the horizon.
-fn sky_color(sun_alt: f64) -> Rgb {
-    mix(BG_NIGHT, BG_DAY, ((sun_alt.to_degrees() + 18.0) / 18.0) as f32)
+/// How much of the day a Sun altitude gives the sky: none below -18 degrees, all of it above the horizon.
+fn daylight(sun_alt: f64) -> f32 {
+    ((sun_alt.to_degrees() + 18.0) / 18.0).clamp(0.0, 1.0) as f32
 }
 
 /// The Moon as a glyph: new, crescent, half, and full from gibbous on. `lit_right`: the bright limb is on the
@@ -319,7 +320,11 @@ impl Scene<'_> {
         let sky = self.sky;
         let proj = Projection::new(&self.view, area.width, area.height);
         let mut canvas = Canvas::new(cols, rows);
-        let bg = sky_color(az_alt(sky.body(Body::Sun)).1);
+        // the background runs from night to a muted day, and the lines over it with it
+        let day = daylight(az_alt(sky.body(Body::Sun)).1);
+        let bg = mix(BG_NIGHT, BG_DAY, day);
+        let [ink_figure, grid_altaz, grid_equatorial, ink_ecliptic] =
+            [FIGURE, GRID_ALTAZ, GRID_EQUATORIAL, ECLIPTIC].map(|c| mix(c[0], c[1], day));
         let m_lim = limiting_mag(&self.view, area.width, self.layers.deeper);
         // things that take a whole cell, drawn after the dots:
         // (rank: lower claims its room first, column, row, glyph, colour, label, label colour)
@@ -343,12 +348,12 @@ impl Scene<'_> {
             for k in -5..=5 {
                 let alt = k as f64 * step;
                 if alt.abs() < 85f64.to_radians() && k != 0 {
-                    curve(&mut canvas, &mut arc(180).map(|t| enu(t * TAU, alt)), GRID_ALTAZ, P_GRID);
+                    curve(&mut canvas, &mut arc(180).map(|t| enu(t * TAU, alt)), grid_altaz, P_GRID);
                 }
             }
             for k in 0..(TAU / step / 2.0).round() as i32 * 2 {
                 let az = k as f64 * step;
-                curve(&mut canvas, &mut arc(90).map(|t| enu(az, (t - 0.5) * 0.98 * PI)), GRID_ALTAZ, P_GRID);
+                curve(&mut canvas, &mut arc(90).map(|t| enu(az, (t - 0.5) * 0.98 * PI)), grid_altaz, P_GRID);
             }
         }
         if self.layers.equatorial_grid {
@@ -356,7 +361,7 @@ impl Scene<'_> {
             for k in -5..=5 {
                 let dec = k as f64 * step;
                 if dec.abs() < 85f64.to_radians() {
-                    curve(&mut canvas, &mut arc(180).map(|t| of_date(t * TAU, dec)), GRID_EQUATORIAL, P_GRID);
+                    curve(&mut canvas, &mut arc(180).map(|t| of_date(t * TAU, dec)), grid_equatorial, P_GRID);
                 }
             }
             for k in 0..24 {
@@ -365,7 +370,7 @@ impl Scene<'_> {
                     curve(
                         &mut canvas,
                         &mut arc(90).map(|t| of_date(ra, (t - 0.5) * 0.98 * PI)),
-                        GRID_EQUATORIAL,
+                        grid_equatorial,
                         P_GRID,
                     );
                 }
@@ -377,7 +382,12 @@ impl Scene<'_> {
                 let (s, c) = (t * TAU).sin_cos();
                 mul(&sky.hor, [c, s * ce, s * se])
             };
-            curve(&mut canvas, &mut arc(360).filter(|t| (t * 180.0) as i64 % 2 == 0).map(ecliptic), ECLIPTIC, P_GRID);
+            curve(
+                &mut canvas,
+                &mut arc(360).filter(|t| (t * 180.0) as i64 % 2 == 0).map(ecliptic),
+                ink_ecliptic,
+                P_GRID,
+            );
         }
 
         // --- constellation figures
@@ -385,7 +395,7 @@ impl Scene<'_> {
         if self.layers.figures {
             for figure in FIGURES.iter() {
                 for line in &figure.lines {
-                    curve(&mut canvas, &mut line.iter().map(|s| star_at(*s)), FIGURE, P_FIGURE);
+                    curve(&mut canvas, &mut line.iter().map(|s| star_at(*s)), ink_figure, P_FIGURE);
                 }
             }
         }
@@ -725,6 +735,32 @@ mod tests {
     use super::*;
 
     #[test]
+    fn the_lines_stand_off_the_sky_from_night_to_day() {
+        // contrast as WCAG counts it: 1 is the sky's own colour. Every line is between 2 and 4 against the sky
+        // under it at every degree of twilight (subtle, never lost), and in 256 colours never the sky's colour
+        let lum = |c: Rgb| {
+            let f = |v: u8| if v < 11 { v as f32 / 3294.6 } else { ((v as f32 / 255.0 + 0.055) / 1.055).powf(2.4) };
+            0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2])
+        };
+        assert_eq!((daylight(-0.5), daylight(0.5)), (0.0, 1.0));
+        for degree in -18..=0 {
+            let day = daylight((degree as f64).to_radians());
+            let bg = mix(BG_NIGHT, BG_DAY, day);
+            for line in [FIGURE, GRID_ALTAZ, GRID_EQUATORIAL, ECLIPTIC] {
+                let c = mix(line[0], line[1], day);
+                let contrast = (lum(c) + 0.05) / (lum(bg) + 0.05);
+                assert!((2.0..4.0).contains(&contrast), "{line:?} with the Sun at {degree}: {contrast:.2}");
+                assert_ne!(Palette::Indexed.color(c), Palette::Indexed.color(bg), "{line:?} with the Sun at {degree}");
+            }
+        }
+        // the figures and the two grids cross each other: three colours in 256 as well, by night and by day
+        for i in 0..2 {
+            let [f, a, e] = [FIGURE, GRID_ALTAZ, GRID_EQUATORIAL].map(|c| Palette::Indexed.color(c[i]));
+            assert!(f != a && a != e && e != f, "{f:?} {a:?} {e:?}");
+        }
+    }
+
+    #[test]
     fn projection_round_trips_and_keeps_the_zenith_up() {
         let view = View { az: 2.0, alt: 0.5, fov: 2.0 };
         let p = Projection::new(&view, 200, 60);
@@ -755,7 +791,9 @@ mod tests {
         };
         // never much further (in squared RGB distance) than the nearest of the 240 colours on offer
         let d2 = |a: Rgb, b: Rgb| (0..3).map(|i| (a[i] as i32 - b[i] as i32).pow(2)).sum::<i32>();
-        for c in [BG_NIGHT, BG_DAY, FIGURE, ACCENT, TEXT, [255, 255, 255], [0, 0, 0], [128, 128, 128], [255, 130, 70]] {
+        for c in
+            [BG_NIGHT, BG_DAY, FIGURE[0], ACCENT, TEXT, [255, 255, 255], [0, 0, 0], [128, 128, 128], [255, 130, 70]]
+        {
             let got = d2(to_rgb(Palette::Indexed.color(c)), c);
             let best = (16..=255u8).map(|i| d2(to_rgb(Color::Indexed(i)), c)).min().unwrap();
             assert!(got <= best + 200, "{c:?}: {got} against the best possible {best}");
