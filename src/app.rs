@@ -336,15 +336,18 @@ impl App {
                     parts.push("satellites: the elements are more than two weeks from this date".into())
                 }
                 Some(now) => {
-                    let lit = if now.dark && now.lit > 0 { "in sunlight: look up" } else { "in sunlight" };
+                    // "look up" is for the ones the eye has a chance with: not the far ones, lit as they are
+                    let chance = now.dark && now.places.iter().any(|p| p.up() && p.bright());
+                    let lit = if chance { "in sunlight: look up" } else { "in sunlight" };
                     parts.push(format!("{} satellites up, {} {lit}", now.up, now.lit));
+                    // the epoch of the elements, which is when the orbit was measured and not when nebo
+                    // fetched it: a set fetched this minute is half a day old by its epochs
                     let days = self.sky.epoch.jd_ut - now.sats.epoch;
+                    let when = if days > 0.0 { "ago" } else { "later" };
                     parts.push(match days.abs() {
-                        d if d < 1.0 / 24.0 => "elements fresh".into(),
-                        d if d < 2.0 => {
-                            format!("elements {:.0} h {}", d * 24.0, if days > 0.0 { "old" } else { "ahead" })
-                        }
-                        d => format!("elements {d:.0} d {}", if days > 0.0 { "old" } else { "ahead" }),
+                        d if d < 1.0 / 24.0 => "orbits measured this hour".into(),
+                        d if d < 2.0 => format!("orbits measured {:.0} h {when}", d * 24.0),
+                        d => format!("orbits measured {d:.0} d {when}"),
                     });
                     parts.extend(missing(true));
                 }

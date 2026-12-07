@@ -32,7 +32,8 @@ nebo: a sky atlas for the terminal
 where (default: worked out from your IP address, else from your time zone; the screen says which)
   --lat DEG --lon DEG           latitude and east longitude; --elev M for the height in metres,
                                 --name NAME to call the place something
-  --city NAME                   one of 12,467 cities: \"Cape Town\", \"Birmingham, US\"
+  --city NAME                   one of 12,467 cities: \"Cape Town\", \"Birmingham, US\", \"Pasadena, CA\"
+                                (the largest of a name, unless you add its country, its region, or both)
   --save                        remember this place
   --offline                     never ask the network where you are (or for anything else: see below)
   --locate                      ask again, forgetting the remembered place

@@ -62,6 +62,7 @@ SOURCES = {
     ),
     "zone.tab": (["https://data.iana.org/time-zones/tzdb/zone.tab"], "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"),
     "cities15000.zip": (["https://download.geonames.org/export/dump/cities15000.zip"], None),
+    "admin1CodesASCII.txt": (["https://download.geonames.org/export/dump/admin1CodesASCII.txt"], None),
 }
 
 
@@ -404,16 +405,21 @@ def build_messier():
 
 
 def build_places():
-    """Cities (GeoNames, CC BY 4.0: 50,000 people or more, and every capital) and the reference city of each
-    time zone (IANA tz database, public domain)."""
+    """Cities (GeoNames, CC BY 4.0: 50,000 people or more, and every capital), each with its region (the
+    state, province or the like: GeoNames' first-order division, its code and its name), which is what tells
+    one Pasadena from the other; and the reference city of each time zone (IANA tz database, public domain)."""
+    regions = dict(line.split("\t")[:2] for line in fetch("admin1CodesASCII.txt").read_text(encoding="utf-8").splitlines())
     cities = []
     with zipfile.ZipFile(fetch("cities15000.zip")) as z:
         for line in z.read("cities15000.txt").decode("utf-8").splitlines():
             f = line.split("\t")
             if int(f[14]) >= 50_000 or f[7] == "PPLC":
-                cities.append((-int(f[14]), f[1], f[8], float(f[4]), float(f[5])))  # the name with its accents
-    cities.sort()
-    (OUT / "cities.tsv").write_text("".join(f"{name}\t{cc}\t{lat:.2f}\t{lon:.2f}\n" for _, name, cc, lat, lon in cities))
+                # the name with its accents
+                cities.append((-int(f[14]), f[1], f[8], float(f[4]), float(f[5]), f[10], regions.get(f"{f[8]}.{f[10]}", "")))
+    cities.sort(key=lambda c: c[:5])
+    (OUT / "cities.tsv").write_text(
+        "".join(f"{name}\t{cc}\t{code}\t{region}\t{lat:.2f}\t{lon:.2f}\n" for _, name, cc, lat, lon, code, region in cities)
+    )
     zones = []
     for line in fetch("zone.tab").read_text().splitlines():
         if line and not line.startswith("#"):

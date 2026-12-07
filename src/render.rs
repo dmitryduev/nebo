@@ -514,7 +514,10 @@ impl Scene<'_> {
                 }
                 let Some(p) = proj.project(v) else { continue };
                 let (x, y) = (p.0.floor() as i64, p.1.floor() as i64);
-                let seen = place.sunlit && now.dark;
+                // a far one (a navigation satellite, the geostationary belt) is in sunlight nearly always and
+                // too faint to see in it: one small dot, like one in the shadow
+                let bright = place.bright();
+                let seen = bright && now.dark;
                 let color = if seen {
                     SAT_SEEN
                 } else if place.sunlit {
@@ -522,14 +525,13 @@ impl Scene<'_> {
                 } else {
                     SAT_SHADE
                 };
-                if place.sunlit
-                    && let Some(was) = proj.project(self.apparent(place.was))
-                {
+                if bright && let Some(was) = proj.project(self.apparent(place.was)) {
                     canvas.line(was, p, mix(bg, color, 0.55), P_FIGURE);
                 }
-                // in the shadow one dot, in sunlight two, where it could be seen a fat one: no colour needed
-                canvas.dot(x, y, color, if place.sunlit { P_STAR } else { P_FAINT });
-                if place.sunlit {
+                // in the shadow or far away one dot, low and in sunlight two, where it could be seen a fat one:
+                // no colour needed
+                canvas.dot(x, y, color, if bright { P_STAR } else { P_FAINT });
+                if bright {
                     canvas.dot(x ^ 1, y, color, P_STAR);
                 }
                 if seen {
@@ -799,6 +801,46 @@ mod tests {
             assert!(got <= best + 200, "{c:?}: {got} against the best possible {best}");
         }
         assert_eq!(Palette::Mono.color(ACCENT), Color::Reset);
+    }
+
+    #[test]
+    fn a_far_satellite_is_one_small_dot_in_any_light() {
+        use crate::sats::{FAR_KM, SatPlace};
+        use crate::traffic::{Now, SatSet};
+        use std::sync::Arc;
+        let table = include_str!("../tests/fixtures/traffic/gp.csv").to_string();
+        let set = Arc::new(SatSet::new(&[(table, std::time::SystemTime::UNIX_EPOCH)]));
+        // two in sunlight, half a radian up either side of south: one in a low orbit, one just past them all
+        let at =
+            |az: f64, range: f32| SatPlace { enu: enu(az, 0.5), was: enu(az, 0.5), range, height: 0.0, sunlit: true };
+        let n = set.sats.len();
+        let mut places = vec![SatPlace::default(); n];
+        places.splice(n - 2.., [at(PI - 0.2, 800.0), at(PI + 0.2, FAR_KM + 1.0)]);
+        assert!(!set.named(n - 2) && !set.named(n - 1)); // a named one would be a glyph and its name
+        let mut sky = Sky::new(jd_from_ymd(2026, 12, 2.0), Site::from_deg(51.4769, 0.0, 46.0));
+        // the dots each of the two adds to the picture, fewest first
+        let mut added = |dark: bool| {
+            let mut count = |satellites: bool| {
+                let now = Now { sats: set.clone(), places: places.clone(), dark, ..Now::default() };
+                sky.traffic = Some(Arc::new(now));
+                let layers = Layers { satellites, figures: false, deeper: -10.0, ..Layers::default() };
+                let view = View { az: PI, alt: 0.5, fov: 2.0 };
+                let mut buf = Buffer::empty(Rect::new(0, 0, 120, 40));
+                Scene { sky: &sky, view, layers, selected: None, palette: Palette::TrueColor }.draw(buf.area, &mut buf);
+                let bits = |c: &ratatui::buffer::Cell| match c.symbol().chars().next().unwrap() {
+                    ch @ '\u{2800}'..='\u{28ff}' => (ch as u32 - 0x2800).count_ones(),
+                    _ => 0,
+                };
+                buf.content.iter().map(bits).collect::<Vec<u32>>()
+            };
+            let (with, without) = (count(true), count(false));
+            let mut more: Vec<u32> = with.iter().zip(&without).filter(|(a, b)| a != b).map(|(a, b)| a - b).collect();
+            more.sort();
+            more
+        };
+        // under a dark sky the low one is fat and the far one a single dot; by day two dots and one
+        assert_eq!(added(true), [1, 4]);
+        assert_eq!(added(false), [1, 2]);
     }
 
     #[test]

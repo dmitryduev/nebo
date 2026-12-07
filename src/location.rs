@@ -151,32 +151,50 @@ pub fn resolve(req: &Request) -> Result<(Location, Option<mpsc::Receiver<Locatio
     Ok((fallback, Some(rx)))
 }
 
-/// The most populous city whose name is, starts with, or contains the query; "Birmingham, US" narrows it to a
-/// country.
+/// The most populous city whose name is, starts with, or contains the query. What follows a comma narrows
+/// it: a country ("Birmingham, US"), a region by its code or its name ("Pasadena, CA", "London, Ontario"),
+/// or both, as the name nebo gives a city back is written.
 pub fn find_city(query: &str) -> Option<(String, f64, f64)> {
-    let fold = |s: &str| crate::objects::unaccent(&s.to_lowercase()).replace(['-', '\''], " ");
-    let (q, country) = match query.rsplit_once(',') {
-        Some((q, cc)) if cc.trim().len() == 2 => (fold(q.trim()), Some(cc.trim().to_uppercase())),
-        _ => (fold(query.trim()), None),
-    };
-    if q.is_empty() {
+    let fold = |s: &str| crate::objects::unaccent(&s.to_lowercase()).replace(['-', '\''], " ").replace('.', "");
+    let parts: Vec<String> = query.split(',').map(|p| fold(p.trim())).collect();
+    if parts.iter().any(String::is_empty) {
         return None;
     }
-    let ranked = catalog::cities().filter(|c| country.as_deref().is_none_or(|cc| cc == c.1)).filter_map(|c| {
-        let name = fold(c.0);
-        let rank = if name == q {
-            0
-        } else if name.starts_with(&q) {
-            1
-        } else if name.contains(&q) {
-            2
-        } else {
-            return None;
+    // two cities carry commas in their names: as many of the parts as will be are taken for the narrowing
+    let found = (1..=parts.len()).find_map(|n| {
+        let (q, narrow) = (parts[..n].join(", "), &parts[n..]);
+        let within = |c: &catalog::City| {
+            let is = |t: &String| {
+                t.eq_ignore_ascii_case(c.cc) || t.eq_ignore_ascii_case(c.region.0) || *t == fold(c.region.1)
+            };
+            narrow.iter().all(is)
         };
-        Some((rank, c))
-    });
-    // the list is sorted by population, and min_by_key keeps the first of equals
-    ranked.min_by_key(|(rank, _)| *rank).map(|(_, c)| (format!("{}, {}", c.0, c.1), c.2, c.3))
+        let ranked = catalog::cities().filter(within).filter_map(|c| {
+            let name = fold(c.name);
+            let rank = if name == q {
+                0
+            } else if name.starts_with(&q) {
+                1
+            } else if name.contains(&q) {
+                2
+            } else {
+                return None;
+            };
+            Some((rank, c))
+        });
+        // the list is sorted by population, and min_by_key keeps the first of equals
+        ranked.min_by_key(|(rank, _)| *rank).map(|(_, c)| c)
+    })?;
+    // a name that several cities of one country carry is given with its region: the code in the United
+    // States, where everybody knows them, the name elsewhere
+    let shared = catalog::cities().filter(|c| c.cc == found.cc && fold(c.name) == fold(found.name)).count() > 1;
+    let region = if found.cc == "US" || found.region.1.is_empty() { found.region.0 } else { found.region.1 };
+    let name = match region {
+        "" => format!("{}, {}", found.name, found.cc),
+        _ if !shared => format!("{}, {}", found.name, found.cc),
+        region => format!("{}, {region}, {}", found.name, found.cc),
+    };
+    Some((name, found.lat, found.lon))
 }
 
 /// `nebo/` under the XDG directory, else under the home directory's default for it, else under %APPDATA%;
@@ -360,6 +378,45 @@ mod tests {
         assert_eq!(find_city("Perth").unwrap().0, "Perth, AU");
         assert_eq!(find_city("buenos air").unwrap().0, "Buenos Aires, AR");
         assert!(ask(None, None, Some("Xyzzyville")).is_err()); // Atlantis, it turns out, is in South Africa
+        // one name, two cities of one country: the larger, unless a region is given by its code or its name;
+        // and the name that comes back says which it is
+        assert_eq!(find_city("Pasadena").unwrap(), ("Pasadena, TX, US".to_string(), 29.69, -95.21));
+        for q in ["Pasadena, CA", "pasadena, california", "Pasadena, CA, US", "Pasadena, California, US"] {
+            assert_eq!(find_city(q).unwrap(), ("Pasadena, CA, US".to_string(), 34.15, -118.14), "{q}");
+        }
+        assert_eq!(find_city("London, Ontario").unwrap(), ("London, CA".to_string(), 42.98, -81.23));
+        assert_eq!(find_city("Jinzhou").unwrap().0, "Jinzhou, Liaoning, CN");
+        assert_eq!(find_city("Washington, D.C.").unwrap().0, "Washington, US");
+        // a name with a comma of its own, alone and narrowed
+        assert_eq!(find_city("Mianzhu, Deyang, Sichuan").unwrap().0, "Mianzhu, Deyang, Sichuan, CN");
+        assert_eq!(find_city("Mianzhu, Deyang, Sichuan, CN").unwrap().0, "Mianzhu, Deyang, Sichuan, CN");
+        for nowhere in ["Pasadena, FR", "Pasadena, Texas, CA", "Pasadena,", ", CA", ","] {
+            assert!(find_city(nowhere).is_none(), "{nowhere}");
+        }
+    }
+
+    #[test]
+    fn a_city_that_shares_its_name_is_found_by_its_region_and_by_the_name_it_is_given() {
+        use std::collections::HashMap;
+        let key = |c: &catalog::City| (crate::objects::unaccent(&c.name.to_lowercase()), c.cc);
+        let mut count: HashMap<_, usize> = HashMap::new();
+        catalog::cities().for_each(|c| *count.entry(key(&c)).or_default() += 1);
+        let shared: Vec<catalog::City> = catalog::cities().filter(|c| count[&key(c)] > 1).collect();
+        // asked for with its region, each is found, and found again by the name nebo gives it; all but the
+        // few that share the region too with a larger one, which only --lat and --lon reach
+        let mut lost = Vec::new();
+        for c in &shared {
+            let region = if c.region.0.is_empty() { String::new() } else { format!(", {}", c.region.0) };
+            let (name, lat, lon) = find_city(&format!("{}{region}, {}", c.name, c.cc)).unwrap();
+            if (lat, lon) == (c.lat, c.lon) {
+                assert_eq!(find_city(&name).unwrap(), (name.clone(), lat, lon), "{name}");
+            } else {
+                lost.push(c.name);
+            }
+        }
+        let names = count.values().filter(|n| **n > 1).count();
+        println!("{names} names are shared by {} cities of one country; out of reach: {lost:?}", shared.len());
+        assert_eq!((names, shared.len(), lost.len()), (183, 388, 18), "{lost:?}");
     }
 
     #[test]

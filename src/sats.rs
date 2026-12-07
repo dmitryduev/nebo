@@ -138,9 +138,19 @@ pub struct SatPlace {
     pub sunlit: bool,
 }
 
+/// Farther than a low orbit gets: one 2,000 km up is 5,400 km away at the horizon. Past this a satellite is
+/// too faint for the eye in any light: the same body is 36 times fainter here than at 1,000 km, and over a
+/// thousand times at the geostationary belt.
+pub const FAR_KM: f32 = 6000.0;
+
 impl SatPlace {
     pub fn up(&self) -> bool {
         self.enu[2] > 0.0
+    }
+    /// In sunlight and near enough that sunlight could show it: the navigation satellites and the
+    /// geostationary belt are lit nearly always, and nobody sees them.
+    pub fn bright(&self) -> bool {
+        self.sunlit && self.range < FAR_KM
     }
     /// Whether there is a position at all: not for a satellite SGP4 gave up on, or far from its elements.
     pub fn known(&self) -> bool {

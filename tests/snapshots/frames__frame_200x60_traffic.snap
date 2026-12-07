@@ -3,7 +3,7 @@ source: tests/frames.rs
 expression: "frame(&mut app, 200, 60)"
 ---
  nebo  2026-12-03 20:12:00 UTC  paused                                                                                                       La Palma 28.76°N 17.88°W (as given)   70° wide, to mag 6.8
- 11 satellites up, 7 in sunlight: look up · elements 3 d old · 10 passing the Earth this week (w)                     ⠈ ⢀⣀⡠⠤⠒⠒⠉⠉     ⠈⠒⠤⡀                    ⠈    ⠁   ⣀⠤⠒⠁       ⠄             ⠈⠉⠐⠒⠤⣀
+ 11 satellites up, 7 in sunlight: look up · orbits measured 3 d ago · 10 passing the Earth this week (w)              ⠈ ⢀⣀⡠⠤⠒⠒⠉⠉     ⠈⠒⠤⡀                    ⠈    ⠁   ⣀⠤⠒⠁       ⠄             ⠈⠉⠐⠒⠤⣀
         ⠱⡀                                                    ⠈                                                  ⣀⣀⠤⠔⠒⠊⠉⠁ ⠠  ⢀          ⠈⠑⠢⣀             ⠄  ⠁ ⢀    ⠁●⠊Fomalhaut                     ⠂⠉⠒⠢
          ⠑⡄                  ⠄     ⢀           ⠐                                          ⡀               ⣀⣀⠤⠖⠒⠈⠉          ⠈                ⠉⠢⢄                     ⢸
           ⠘⡄              ⠄                   ⠐              ⠐     ⠈                              ⢀⣀⡠⠤⠒⠒⠠⠉     ⠂                               ⠉⠒⢄⡀                 ⢸          ⠂

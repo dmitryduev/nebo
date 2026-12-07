@@ -46,7 +46,7 @@ TRAFFIC=""
 shot traffic --lat 28.7606 --lon -17.8816 --elev 2396 --name "La Palma" --time 2026-12-03T20:12 --at "europa clipper" --look 200,38 --fov 150
 rm -r "$XDG_CACHE_HOME"
 # docs/satellites.svg is not made here: it needs the active set of the day it shows (2.5 MB, not in the
-# repository). It was made on 2026-12-01 with
-#   nebo --sats active --hide rocks --once --svg --size 200x60 --utc --lat 31.9583 --lon -111.5967 \
-#        --elev 2096 --name "Kitt Peak" --time 2026-12-02T01:10
+# repository). It was made on 2026-12-06, from the set fetched that evening, with
+#   nebo --offline --sats active --hide rocks --once --svg --size 200x60 --utc --lat 31.9583 \
+#        --lon -111.5967 --elev 2096 --name "Kitt Peak" --time 2026-12-07T01:10
 ls -l docs/*.svg | awk '{print $5, $9}'

@@ -321,9 +321,9 @@ fn offline_the_traffic_comes_from_the_cache_and_nothing_is_asked() {
         "{clipper}"
     );
     assert!(clipper.contains("azimuth 150.") && clipper.contains("altitude +15."), "{clipper}");
-    // a frame says how many are up and how old the elements are
+    // a frame says how many are up and when their orbits were measured
     let frame = run(&["--once", "--text", "--size", "120x40", "--utc", "--time", "2026-12-03T20:14"]);
-    assert!(frame.contains("satellites up") && frame.contains("elements 3 d old"), "{frame}");
+    assert!(frame.contains("satellites up") && frame.contains("orbits measured 3 d ago"), "{frame}");
     assert!(frame.contains("passing the Earth this week (w)"), "{frame}");
     // two weeks on, the elements are not used: not in the picture, and not for an answer
     let later = run(&["--once", "--text", "--size", "120x40", "--utc", "--time", "2026-12-20T20:00"]);

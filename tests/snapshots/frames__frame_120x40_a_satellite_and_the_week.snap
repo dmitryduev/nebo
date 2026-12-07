@@ -3,7 +3,7 @@ source: tests/frames.rs
 expression: "format!(\"{first}\\n{}\", frame(&mut app, 120, 40))"
 ---
  nebo  2026-12-03 19:00:00 UTC  paused                      La Palma 28.76°N 17.88°W (as given)   110° wide, to mag 5.4
- 7 satellites up, 6 in sunlight: look up · elements 3 d old · 10 passing the Earth this week (w)                ⠠ ⢣   ⢀⠜
+ 7 satellites up, 6 in sunlight: look up · orbits measured 3 d ago · 10 passing the Earth this week (w)         ⠠ ⢣   ⢀⠜
 ⢀⠇⢀⠔⠊        ⠈             ● Saturn• Neptune             ⡠⠔⠉  ⠉⡲⠂⠒⠉⠉⠐⠑⠢⡀                     ⠄                     ⢇ ⡠⠃
 ⣞⠔⠁                                                  ⢀⡠⠒⠉  ⢀⢀⠔⠉ ⢸      ⠈⠑⠤⡀                  ⠄          ⢀⣀⣀⡀⣀⠤Aquila⠄
 ⠁                     ⠁              ⠑            ⢀⡠⠒⠁    ⡠⠊⠁   ⠘⡄        ⠈⠒⢄⡀               ⠄ ⡀     ⠂⠉⠉⠁           ⢱  ⠠
@@ -44,7 +44,7 @@ expression: "format!(\"{first}\\n{}\", frame(&mut app, 120, 40))"
  next pass: 19:18 W, highest 26° SW at 19:20, down 19:23 S UTC   in sunlight, the sky dark   t track   esc lets go
 
  nebo  2026-12-03 19:00:00 UTC  paused                      La Palma 28.76°N 17.88°W (as given)   110° wide, to mag 5.4
- 7 satellites up, 6 in sunlight: look up · elements 3 d old · 10 passing the Earth this week (w)                ⠠ ⢣   ⢀⠜
+ 7 satellites up, 6 in sunlight: look up · orbits measured 3 d ago · 10 passing the Earth this week (w)         ⠠ ⢣   ⢀⠜
 ⢀⠇⢀⠔⠊        ⠈             ● Saturn• Neptune             ⡠⠔⠉  ⠉⡲⠂⠒⠉⠉⠐⠑⠢⡀                     ⠄                     ⢇ ⡠⠃
 ⣞⠔⠁                                                  ⢀⡠⠒⠉  ⢀⢀⠔⠉ ⢸      ⠈⠑⠤⡀                  ⠄          ⢀⣀⣀⡀⣀⠤Aquila⠄
 ⠁                     ⠁              ⠑            ⢀⡠⠒⠁    ⡠⠊⠁   ⠘⡄        ⠈⠒⢄⡀               ⠄ ⡀     ⠂⠉⠉⠁           ⢱  ⠠

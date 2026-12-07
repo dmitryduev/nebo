@@ -148,6 +148,11 @@ In this order: what you say (`--lat`, `--lon`, or `--city`, one of 12,467); what
 address; your time zone. The top line of the screen names the place and says which of these it came from,
 because a planetarium that is confidently 800 km off is worse than none.
 
+- **A city** is the largest one of that name, and its name is not always its own: 388 of the 12,467 share
+  theirs with another city of the same country. Add the country, the region, or both, as a code or in
+  full: `--city Pasadena` is Pasadena, Texas, and says so ("Pasadena, TX, US"); `--city "Pasadena, CA"` or
+  `"Pasadena, California"` is the other one; `"London, Ontario"` is not on the Thames. Eighteen cities share
+  the region too with a larger namesake, and only `--lat` and `--lon` reach those.
 - **The IP address** costs one HTTPS request to [ipwho.is](https://ipwho.is) (or [geojs.io](https://www.geojs.io)
   if that fails), made through `curl` in the background so that the first frame does not wait for it. The
   answer is city-level and is kept for a day in `~/.cache/nebo/ip-location`. The service sees your IP address, as
@@ -170,16 +175,18 @@ Grus and Achernar and away through Eridanus. This one is drawn from the frozen d
 
 ![Every active satellite at dusk](docs/satellites.svg)
 
-*Kitt Peak at dusk on 1 December 2026, with every active satellite (`--sats active`): 904 above the horizon,
-772 of them in sunlight. A fat dot is in sunlight under a darkening sky, which is when you can see it; the
-tail is its last ten seconds. Two in three are Starlinks. The row across the top that does not move is the
-geostationary belt.*
+*Kitt Peak at dusk on 6 December 2026, with every active satellite (`--sats active`): 908 above the horizon,
+779 of them in sunlight. A fat dot is a low one in sunlight under a darkening sky, which is when you can see
+it; the tail is its last ten seconds. Two in three are Starlinks. The row of single dots across the top that
+does not move is the geostationary belt: in sunlight as well, and 36,000 km up.*
 
 Satellites move, so nebo keeps their orbital elements fresh by itself. With the network it fetches
 [CelesTrak](https://celestrak.org)'s element sets in the background (the first frame never waits), keeps
 them in `~/.cache/nebo/traffic`, and asks again when they are two hours old, which is how often CelesTrak
 makes new ones. (`$XDG_CACHE_HOME`, if you have set it, moves the folder.) The line at the top of the sky
-counts what is up and says how old the elements are.
+counts what is up and says when their orbits were measured. That is the epoch of the elements, not the
+moment nebo fetched them: a set fetched this minute was measured half a day ago (13 to 15 hours, on
+7 December 2026), because that is how old the elements are when CelesTrak hands them out.
 
 - **Three sets** (`O`, or `--sats`): `bright`, the space stations and CelesTrak's list of the 150 or so
   brightest (the default: 26 kB); `starlink`, those and every Starlink (11,177 of them on 3 December 2026,
@@ -189,8 +196,11 @@ counts what is up and says how old the elements are.
   have five digits for the number: 1,119 of the active satellites, the latest 606 Starlinks among them,
   exist only in the newer format, which is the one nebo reads.
 - **In sunlight or in the Earth's shadow**: one dot in the shadow, two in sunlight, a fat one when it is in
-  sunlight and your sky is dark (the Sun 6° down or more). That last kind is the one you can see, and the
-  top line says "look up" when there are any.
+  sunlight and your sky is dark (the Sun 6° down or more). That last kind is the one you can see, if it is
+  bright enough (nebo does not know how bright a satellite is), and the top line says "look up" when there
+  are any. A satellite more than 6,000 km away is one dot whatever the light: the navigation satellites and
+  the geostationary belt are in sunlight nearly all the time, and at their distance hundreds to thousands
+  of times fainter than the same thing in a low orbit.
 - **The ISS, Tiangong and Hubble** carry their names. `/` finds any satellite by name or catalogue number
   (`/iss`, `/starlink-1008`, `/25544`). A selected one shows its distance, its height, and its next pass
   over you; `nebo info iss` lists three days of passes and marks the visible ones.

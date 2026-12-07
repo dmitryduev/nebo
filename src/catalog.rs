@@ -240,12 +240,29 @@ pub static MESSIER: LazyLock<Vec<Messier>> = LazyLock::new(|| {
         .collect()
 });
 
-/// (name, country code, latitude, east longitude in degrees) of each city, most populous first.
-pub fn cities() -> impl Iterator<Item = (&'static str, &'static str, f64, f64)> {
+/// A city: its country's two-letter code, its region (the state, province or the like: the code GeoNames
+/// gives it, "TX", and its name, "Texas"; either can be empty), latitude and east longitude in degrees.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct City {
+    pub name: &'static str,
+    pub cc: &'static str,
+    pub region: (&'static str, &'static str),
+    pub lat: f64,
+    pub lon: f64,
+}
+
+/// Every city, most populous first.
+pub fn cities() -> impl Iterator<Item = City> {
     include_str!("../assets/cities.tsv").lines().map(|l| {
         let mut f = l.split('\t');
         let mut next = || f.next().unwrap();
-        (next(), next(), next().parse().unwrap(), next().parse().unwrap())
+        City {
+            name: next(),
+            cc: next(),
+            region: (next(), next()),
+            lat: next().parse().unwrap(),
+            lon: next().parse().unwrap(),
+        }
     })
 }
 
@@ -294,7 +311,7 @@ mod tests {
         assert!(sep(m31.pos, from_sph(10.6847f64.to_radians(), 41.2687f64.to_radians())).to_degrees() < 0.05);
 
         assert_eq!(cities().count(), 12_467);
-        assert!(cities().any(|c| c.0 == "Greenwich" || c.0 == "London"));
+        assert!(cities().any(|c| c.name == "Greenwich" || c.name == "London"));
         let (lat, lon) = zone("Europe/Amsterdam").unwrap();
         assert!((lat - 52.37).abs() < 0.01 && (lon - 4.9).abs() < 0.01);
         assert!(zone("Mars/Olympus_Mons").is_none());

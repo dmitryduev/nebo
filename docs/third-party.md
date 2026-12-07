@@ -71,8 +71,8 @@ converted from the Bright Star Catalogue's to indices into nebo's own list; the 
 ## GeoNames (the city list)
 
 <https://www.geonames.org>. Used under the Creative Commons Attribution 4.0 International licence,
-<https://creativecommons.org/licenses/by/4.0/>. Reduced to name, country, latitude and longitude of the cities
-of 50,000 people or more and the capitals.
+<https://creativecommons.org/licenses/by/4.0/>. Reduced to name, country, region, latitude and longitude of
+the cities of 50,000 people or more and the capitals.
 
 ## SIMBAD (the positions of the Messier objects)
 
