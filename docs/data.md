@@ -28,9 +28,9 @@ Hipparcos. CDS in Strasbourg is tried first and its Harvard mirror second.
 Not embedded, because it would be stale before it was compiled: kept in `~/.cache/nebo/traffic` (or under
 `$XDG_CACHE_HOME`), each file with a maximum age, fetched with `curl` in the background and never with
 `--offline` or `NEBO_OFFLINE=true`. What is sent is in the last column, and with it who is asking:
-`User-Agent: nebo/0.1.1 (+https://github.com/dmitryduev/nebo)`, the program, its version and where to find
+`User-Agent: nebo/0.1.3 (+https://github.com/dmitryduev/nebo)`, the program, its version and where to find
 its author. That is all that is sent. The lookup of your place from your IP address
-([README](../README.md#where-you-are)) says the same of itself.
+([location.md](location.md)) says the same of itself.
 
 | what | source | kept for | asked with |
 |---|---|---|---|
