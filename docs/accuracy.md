@@ -9,6 +9,30 @@ and the fixtures are in the repository, so the test needs neither network nor Py
 regenerate them: `python3 tools/fetch_horizons.py` (JPL, 47 small requests, one at a time) and
 `uv run tools/star_oracle.py` (ERFA).
 
+## The short version
+
+Worst case over three sites from 1950 to 2100, against JPL Horizons (DE441) at twenty instants for the solar
+system and against ERFA (IAU 2006/2000A) at seven for the stars:
+
+| | error in the sky | |
+|---|---|---|
+| stars | 0.4″ | proper motion, aberration, precession, nutation; six nearby fast ones drift further, Barnard's star by 6″ in 2100, and pairs in orbit further still: α Centauri A and B are 17″ out against each other in 2026 |
+| Sun, Mercury, Venus, Mars | 0.6″ | |
+| Jupiter, Saturn | 0.8″ | |
+| Uranus, Neptune | 2.7″ | the limit of the planetary theory (VSOP87) |
+| Moon | 4.7″ | 1/400 of its diameter |
+| rise, transit, set | within 1.4 s of the minute Horizons names | 370 events |
+| satellites | 0.1″ against Skyfield on the same elements; passes to 0.3 s | that is the geometry: the elements themselves are worth a kilometre, several arcminutes |
+| passing rocks, Europa Clipper | 0.6″ against Horizons, 1.8″ as run | from tables of 13 to 75 positions each; the worst of 45 instants, and 0.7″ turned up at a fourth site |
+| all of the above, as you actually run it | add up to 13.5″ | nebo takes UTC for the Earth's true rotation angle; they differ by up to 0.9 s |
+
+That last line is the largest error in the sky nebo works out for itself, α Centauri aside, and the honest
+one to quote: about 9″ in practice, 17″ for the Moon at the limit. The models are the lean classical ones (40 lines of precession and nutation
+instead of 1,365 terms), and the test suite measures what that costs rather than assuming it, and fails at
+one and a half times the numbers above. Refraction is a standard atmosphere, which the real
+one is not, especially at the horizon. No Pluto, no comets, no Milky Way. The rest of this page is every table behind
+these numbers, and [what was not checked](#not-verified-or-not-there).
+
 ## Sun, Moon, planets: against JPL Horizons
 
 Horizons (ephemeris DE441) was asked for the apparent azimuth and elevation, without refraction, of nine
